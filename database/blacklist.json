@@ -1,0 +1,13 @@
+{
+  "receivers": [
+    "naitik@axis"
+  ],
+  "senders": [],
+  "reported_fraud": [
+    {
+      "id": "naitik@axis",
+      "added_at": "2026-04-11T01:59:25.461506",
+      "reason": "auto_blacklist: multiple fraud reports"
+    }
+  ]
+}

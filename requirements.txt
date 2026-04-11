@@ -1,0 +1,37 @@
+# Fraud Detection System - Python Dependencies
+# PS-401: Secure & Privacy-Preserving Digital Transaction Systems
+
+# Core Data Science
+pandas>=1.5.0
+numpy>=1.23.0
+scipy>=1.9.0
+
+# Machine Learning
+scikit-learn>=1.2.0
+xgboost>=1.7.0
+imbalanced-learn>=0.10.0
+
+# Explainable AI
+shap>=0.41.0
+
+# Web Framework
+flask>=2.2.0
+flask-cors>=3.0.10
+
+# Model Serialization
+joblib>=1.2.0
+
+# Visualization
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# Jupyter Notebook (optional, for development)
+jupyter>=1.0.0
+ipython>=8.0.0
+
+# Utilities
+tqdm>=4.64.0
+pyyaml>=6.0
+
+# Production WSGI Server
+gunicorn>=20.1.0

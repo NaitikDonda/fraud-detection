@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PayGuard - AI-Powered Secure Payments</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- New Feature Styles -->
+    <style>
+        /* Transaction Reason Section */
+        .reason-section {
+            margin: 20px 0;
+        }
+        .reason-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 12px;
+        }
+        .reason-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        .reason-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 12px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .reason-btn:hover {
+            border-color: var(--primary);
+            background: var(--bg);
+        }
+        .reason-btn.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%);
+        }
+        .reason-btn i {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .reason-btn span {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        /* Trusted Contacts Section */
+        .trust-section {
+            margin: 20px 0;
+            padding: 16px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        .trust-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: var(--text);
+        }
+        .trust-info i {
+            color: #667eea;
+        }
+        .btn-trust {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.2s ease;
+        }
+        .btn-trust:hover {
+            transform: scale(1.02);
+        }
+        .btn-trust.trusted {
+            background: #22c55e;
+        }
+
+        /* Delay Payment Modal */
+        .delay-modal {
+            max-width: 400px;
+        }
+        .delay-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+        .delay-icon i {
+            font-size: 28px;
+            color: white;
+        }
+        .delay-message {
+            text-align: center;
+            font-size: 16px;
+            color: var(--text);
+            margin-bottom: 20px;
+            padding: 0 20px;
+        }
+        .delay-timer-container {
+            text-align: center;
+            margin: 24px 0;
+        }
+        .delay-timer-ring {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 6px solid var(--border);
+            border-top-color: #f59e0b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .delay-countdown {
+            font-size: 36px;
+            font-weight: 700;
+            color: #f59e0b;
+            animation: none;
+        }
+        .delay-label {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        .delay-reasons {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 16px 0;
+            font-size: 13px;
+        }
+        .delay-reasons ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        .delay-reasons li {
+            margin: 4px 0;
+            color: var(--text-muted);
+        }
+
+        /* Screen Sharing Modal */
+        .screen-share-modal {
+            max-width: 400px;
+        }
+        .screen-share-message {
+            text-align: center;
+            font-size: 16px;
+            color: #dc2626;
+            margin-bottom: 16px;
+        }
+        .security-tips {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(239, 68, 68, 0.1) 100%);
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+        .security-tips h4 {
+            margin: 0 0 8px 0;
+            color: #dc2626;
+        }
+        .security-tips ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 13px;
+        }
+        .security-tips li {
+            margin: 4px 0;
+            color: var(--text);
+        }
+
+        /* Emergency Cancel Modal */
+        .emergency-modal {
+            max-width: 400px;
+        }
+        .emergency-message {
+            text-align: center;
+            font-size: 15px;
+            color: var(--text);
+            margin-bottom: 16px;
+        }
+        .emergency-timer {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .emergency-progress-bar {
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .emergency-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e 0%, #16a34a 100%);
+            border-radius: 4px;
+            transition: width 1s linear;
+        }
+        .emergency-countdown {
+            font-size: 14px;
+            font-weight: 600;
+            color: #22c55e;
+        }
+        .emergency-transaction-details {
+            background: var(--bg);
+            border-radius: 10px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+        .emergency-footer {
+            flex-direction: column;
+            gap: 12px;
+        }
+        .emergency-btn {
+            background: #dc2626 !important;
+            color: white;
+            font-weight: 600;
+        }
+        .emergency-btn:hover {
+            background: #b91c1c !important;
+        }
+
+        /* Risk Timeline View */
+        .risk-timeline-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .risk-timeline-header h2 {
+            margin: 0 0 4px 0;
+            font-size: 20px;
+        }
+        .risk-timeline-header p {
+            margin: 0;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .risk-timeline-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            padding: 16px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+        }
+        .risk-stat {
+            text-align: center;
+            padding: 16px 8px;
+            border-radius: 12px;
+            background: var(--bg);
+        }
+        .risk-stat.safe {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(22, 163, 74, 0.1) 100%);
+        }
+        .risk-stat.warning {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.1) 100%);
+        }
+        .risk-stat.danger {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.1) 0%, rgba(185, 28, 28, 0.1) 100%);
+        }
+        .risk-stat i {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .risk-stat.safe i { color: #22c55e; }
+        .risk-stat.warning i { color: #f59e0b; }
+        .risk-stat.danger i { color: #dc2626; }
+        .risk-stat-count {
+            display: block;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .risk-stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .risk-timeline-container {
+            padding: 16px;
+            overflow-y: auto;
+        }
+        .timeline-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 16px;
+            padding: 16px;
+            background: white;
+            border-radius: 12px;
+            border-left: 4px solid;
+        }
+        .timeline-item.safe { border-left-color: #22c55e; }
+        .timeline-item.warning { border-left-color: #f59e0b; }
+        .timeline-item.danger { border-left-color: #dc2626; }
+        .timeline-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .timeline-item.safe .timeline-icon { background: rgba(34, 197, 94, 0.1); }
+        .timeline-item.warning .timeline-icon { background: rgba(245, 158, 11, 0.1); }
+        .timeline-item.danger .timeline-icon { background: rgba(220, 38, 38, 0.1); }
+        .timeline-item.safe .timeline-icon i { color: #22c55e; }
+        .timeline-item.warning .timeline-icon i { color: #f59e0b; }
+        .timeline-item.danger .timeline-icon i { color: #dc2626; }
+        .timeline-content {
+            flex: 1;
+        }
+        .timeline-title {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .timeline-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .timeline-risk {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .timeline-risk.safe { background: rgba(34, 197, 94, 0.1); color: #16a34a; }
+        .timeline-risk.warning { background: rgba(245, 158, 11, 0.1); color: #d97706; }
+        .timeline-risk.danger { background: rgba(220, 38, 38, 0.1); color: #dc2626; }
+
+        /* Money Saved Counter - IMPACT FEATURE */
+        .money-saved-section {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 16px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .saved-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        .saved-header i {
+            font-size: 18px;
+        }
+        .saved-stats {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .saved-stat {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+        }
+        .saved-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .saved-icon.blocked {
+            background: rgba(239, 68, 68, 0.3);
+        }
+        .saved-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .saved-amount {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        .saved-count {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fbbf24;
+        }
+        .saved-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        .saved-divider {
+            width: 1px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 0 16px;
+        }
+        .saved-animation {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        /* Screen Sharing Alert Banner */
+        .screen-share-alert {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+            padding: 12px 16px;
+            text-align: center;
+            font-weight: 600;
+            z-index: 9999;
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        .screen-share-alert i {
+            margin-right: 8px;
+        }
+    </style>
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div class="mobile-app">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <span class="time" id="currentTime">12:00</span>
+            <div class="status-icons">
+                <i class="fas fa-signal"></i>
+                <i class="fas fa-wifi"></i>
+                <i class="fas fa-battery-full"></i>
+            </div>
+        </div>
+
+        <!-- App Header -->
+        <header class="app-header" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;">
+            <div class="header-left" style="display: flex; align-items: center; gap: 12px;">
+                <button class="icon-btn" id="menuBtn" style="display: none; padding: 8px;">
+                    <i class="fas fa-arrow-left" style="font-size: 18px;"></i>
+                </button>
+                <h1 class="app-title" style="font-size: 22px; margin: 0; font-weight: 700;">PayGuard</h1>
+            </div>
+            <div class="header-right" style="display: flex; align-items: center; gap: 10px;">
+                <div class="ai-badge" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px; white-space: nowrap;">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>AI Protected</span>
+                </div>
+                <div class="user-info" id="userInfoDisplay" style="display: none; background: var(--bg); padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: 500; align-items: center; gap: 6px; white-space: nowrap; max-width: 120px; overflow: hidden; text-overflow: ellipsis;">
+                    <i class="fas fa-user" style="color: var(--primary);"></i>
+                    <span id="userNameDisplay" style="overflow: hidden; text-overflow: ellipsis;">User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            
+            <!-- VIEW 0: Login Screen -->
+            <section class="view active" id="loginView">
+                <div class="auth-container">
+                    <div class="auth-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h1>PayGuard</h1>
+                        <p>AI-Powered Secure Payments</p>
+                    </div>
+                    
+                    <div class="auth-form">
+                        <h2>Welcome Back</h2>
+                        <p class="auth-subtitle">Login to your account</p>
+                        <div class="firebase-warning" id="firebaseWarning" style="display: none;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Firebase services not enabled. See FIREBASE_SETUP.md</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                        </div>
+                        
+                        <button type="button" class="btn-primary btn-full" id="loginBtn">
+                            <i class="fas fa-sign-in-alt"></i> Login
+                        </button>
+                        
+                        <div class="auth-footer">
+                            <p>Don't have an account? <a href="#" id="showRegister">Register</a></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- VIEW 0.5: Register Screen -->
+            <section class="view" id="registerView">
+                <div class="auth-container">
+                    <div class="auth-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h1>PayGuard</h1>
+                        <p>AI-Powered Secure Payments</p>
+                    </div>
+                    
+                    <div class="auth-form">
+                        <h2>Create Account</h2>
+                        <p class="auth-subtitle">Register to start secure payments</p>
+                        <div class="firebase-warning" id="firebaseWarningRegister" style="display: none;">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Firebase services not enabled. See FIREBASE_SETUP.md</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="registerName" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>UPI ID</label>
+                            <input type="text" id="registerUpi" placeholder="yourname@upi" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="registerPassword" placeholder="Create password (min 6 chars)" required>
+                        </div>
+                        
+                        <button type="button" class="btn-primary btn-full" id="registerBtn">
+                            <i class="fas fa-user-plus"></i> Register
+                        </button>
+                        
+                        <div class="auth-footer">
+                            <p>Already have an account? <a href="#" id="showLogin">Login</a></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Account Suspended View -->
+            <section class="view" id="suspendedView">
+                <div class="auth-container">
+                    <div class="suspended-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h2 style="color: var(--danger);">Account Suspended</h2>
+                    <p class="auth-subtitle">Your account has been temporarily suspended due to suspicious activity.</p>
+                    <p class="auth-subtitle">You cannot send or receive payments at this time.</p>
+                    <button class="btn-primary btn-full" id="logoutSuspendedBtn" style="background: var(--danger); margin-top: 24px;">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </section>
+            
+            <!-- VIEW 1: Home Screen -->
+            <section class="view" id="homeView">
+                <!-- Wallet Card -->
+                <div class="wallet-card">
+                    <div class="wallet-bg">
+                        <div class="card-pattern"></div>
+                    </div>
+                    <div class="wallet-content">
+                        <div class="wallet-header">
+                            <span class="wallet-label">Total Balance</span>
+                            <i class="fas fa-eye" id="toggleBalance"></i>
+                        </div>
+                        <div class="wallet-balance">
+                            <span class="currency">$</span>
+                            <span class="amount" id="userBalance">50,000.00</span>
+                        </div>
+                        <div class="wallet-footer">
+                            <span class="upi-id">user@payguard</span>
+                            <div class="card-chip">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Money Saved Counter - IMPACT FEATURE -->
+                <div class="money-saved-section" id="moneySavedSection">
+                    <div class="saved-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Your Protection Summary</span>
+                    </div>
+                    <div class="saved-stats">
+                        <div class="saved-stat">
+                            <div class="saved-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                            <div class="saved-info">
+                                <span class="saved-amount" id="moneySavedCounter">₹0</span>
+                                <span class="saved-label">Protected from scams</span>
+                            </div>
+                        </div>
+                        <div class="saved-divider"></div>
+                        <div class="saved-stat">
+                            <div class="saved-icon blocked">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <div class="saved-info">
+                                <span class="saved-count" id="fraudBlockedCounter">0</span>
+                                <span class="saved-label">Fraud attempts blocked</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="saved-animation" id="savedAnimation"></div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button class="action-btn primary" id="payBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-paper-plane"></i>
+                        </div>
+                        <span>Pay</span>
+                    </button>
+                    <button class="action-btn" id="requestBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <span>Request</span>
+                    </button>
+                    <button class="action-btn" id="scanBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <span>Scan</span>
+                    </button>
+                    <button class="action-btn" id="historyBtn">
+                        <div class="action-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <span>History</span>
+                    </button>
+                </div>
+
+                <!-- Recent Contacts - Dynamically populated from transaction history -->
+                <div class="section recent-contacts">
+                    <h3>Recent Contacts</h3>
+                    <div class="contacts-scroll" id="recentContacts">
+                        <!-- Contacts will be loaded from your transaction history -->
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="section recent-transactions">
+                    <div class="section-header">
+                        <h3>Recent Transactions</h3>
+                        <button class="view-all" id="viewAllBtn">View All</button>
+                    </div>
+                    <div class="transaction-list" id="miniTransactionList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 2: Payment Screen -->
+            <section class="view" id="paymentView">
+                <div class="payment-header">
+                    <h2>Send Money</h2>
+                    <p class="subtitle">Secure AI-powered payments</p>
+                </div>
+
+                <!-- Payment Type Tabs -->
+                <div class="payment-type-tabs">
+                    <button class="tab-btn active" data-type="upi" id="upiTab">
+                        <i class="fas fa-mobile-alt"></i> UPI
+                    </button>
+                    <button class="tab-btn" data-type="bank" id="bankTab">
+                        <i class="fas fa-university"></i> Bank
+                    </button>
+                </div>
+
+                <!-- UPI Payment Section -->
+                <div id="upiSection" class="payment-section">
+                    <!-- Receiver Input -->
+                    <div class="receiver-section">
+                        <label class="input-label">To (UPI ID)</label>
+                        <div class="receiver-input-container">
+                            <div class="input-icon">
+                                <i class="fas fa-at"></i>
+                            </div>
+                            <input 
+                                type="text" 
+                                id="receiverUpi" 
+                                class="receiver-input" 
+                                placeholder="Enter UPI ID (e.g., name@upi)"
+                                autocomplete="off"
+                            >
+                            <div class="validation-icon" id="upiValidationIcon" style="display: none;">
+                                <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                            </div>
+                            <div class="validation-icon" id="upiInvalidIcon" style="display: none;">
+                                <i class="fas fa-times-circle" style="color: var(--danger);"></i>
+                            </div>
+                            <button class="input-action" id="contactsBtn">
+                                <i class="fas fa-address-book"></i>
+                            </button>
+                        </div>
+                        <div class="receiver-info" id="receiverInfo" style="display: none;">
+                            <div class="receiver-avatar" id="receiverAvatar"></div>
+                            <div class="receiver-details">
+                                <span class="receiver-name" id="receiverName"></span>
+                                <span class="receiver-upi" id="receiverUpiDisplay"></span>
+                            </div>
+                        </div>
+                        <div class="validation-message" id="upiValidationMsg"></div>
+                        <div class="receiver-suggestions" id="receiverSuggestions"></div>
+                    </div>
+                </div>
+
+                <!-- Bank Transfer Section -->
+                <div id="bankSection" class="payment-section" style="display: none;">
+                    <div class="bank-form">
+                        <div class="form-group">
+                            <label class="input-label">Account Number</label>
+                            <input 
+                                type="text" 
+                                id="bankAccountNumber" 
+                                class="receiver-input" 
+                                placeholder="Enter account number"
+                                maxlength="18"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label class="input-label">IFSC Code</label>
+                            <input 
+                                type="text" 
+                                id="bankIfsc" 
+                                class="receiver-input" 
+                                placeholder="Enter IFSC (e.g., HDFC0001234)"
+                                maxlength="11"
+                                style="text-transform: uppercase;"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label class="input-label">Bank Name</label>
+                            <select id="bankName" class="receiver-input">
+                                <option value="">Select Bank</option>
+                                <option value="HDFC">HDFC Bank</option>
+                                <option value="ICICI">ICICI Bank</option>
+                                <option value="SBI">State Bank of India</option>
+                                <option value="AXIS">Axis Bank</option>
+                                <option value="KOTAK">Kotak Mahindra Bank</option>
+                                <option value="PNB">Punjab National Bank</option>
+                                <option value="BOB">Bank of Baroda</option>
+                                <option value="CANARA">Canara Bank</option>
+                                <option value="UNION">Union Bank</option>
+                                <option value="INDUSIND">IndusInd Bank</option>
+                                <option value="YES">Yes Bank</option>
+                                <option value="FEDERAL">Federal Bank</option>
+                                <option value="IDFC">IDFC First Bank</option>
+                                <option value="BANDHAN">Bandhan Bank</option>
+                                <option value="OTHER">Other Bank</option>
+                            </select>
+                        </div>
+                        <div class="receiver-info" id="bankReceiverInfo" style="display: none;">
+                            <div class="receiver-avatar" id="bankReceiverAvatar"></div>
+                            <div class="receiver-details">
+                                <span class="receiver-name" id="bankReceiverName"></span>
+                                <span class="receiver-upi" id="bankReceiverDetails"></span>
+                            </div>
+                        </div>
+                        <div class="validation-message" id="bankValidationMsg"></div>
+                    </div>
+                </div>
+
+                <!-- Amount Input -->
+                <div class="amount-section">
+                    <label class="input-label">Amount</label>
+                    <div class="amount-input-container">
+                        <span class="currency-symbol">$</span>
+                        <input 
+                            type="number" 
+                            id="paymentAmount" 
+                            class="amount-input" 
+                            placeholder="0.00"
+                            step="0.01"
+                            min="0.01"
+                        >
+                    </div>
+                    <div class="quick-amounts">
+                        <button class="quick-amount" data-amount="100">$100</button>
+                        <button class="quick-amount" data-amount="500">$500</button>
+                        <button class="quick-amount" data-amount="1000">$1,000</button>
+                        <button class="quick-amount" data-amount="2000">$2,000</button>
+                    </div>
+                </div>
+
+                <!-- Transaction Reason -->
+                <div class="reason-section">
+                    <label class="reason-label">Why are you sending money?</label>
+                    <div class="reason-options">
+                        <button class="reason-btn" data-reason="friend">
+                            <i class="fas fa-user-friends"></i>
+                            <span>Friend</span>
+                        </button>
+                        <button class="reason-btn" data-reason="delivery">
+                            <i class="fas fa-truck"></i>
+                            <span>Delivery</span>
+                        </button>
+                        <button class="reason-btn" data-reason="business">
+                            <i class="fas fa-briefcase"></i>
+                            <span>Business</span>
+                        </button>
+                        <button class="reason-btn" data-reason="unknown">
+                            <i class="fas fa-question-circle"></i>
+                            <span>Unknown</span>
+                        </button>
+                    </div>
+                    <input type="hidden" id="selectedReason" value="">
+                </div>
+
+                <!-- Note Input -->
+                <div class="note-section">
+                    <input 
+                        type="text" 
+                        id="paymentNote" 
+                        class="note-input" 
+                        placeholder="Add a note (optional)"
+                        maxlength="50"
+                    >
+                </div>
+
+                <!-- Trust Status -->
+                <div class="trust-section" id="trustSection" style="display: none;">
+                    <div class="trust-info">
+                        <i class="fas fa-shield-alt"></i>
+                        <span id="trustStatusText">This contact is not in your trusted list</span>
+                    </div>
+                    <button class="btn-trust" id="markTrustedBtn">
+                        <i class="fas fa-heart"></i>
+                        Mark as Trusted
+                    </button>
+                </div>
+
+                <!-- Payment Button -->
+                <div class="payment-actions">
+                    <button class="pay-now-btn" id="proceedPayBtn" disabled>
+                        <span class="btn-text">Pay Now</span>
+                        <span class="btn-amount" id="btnAmount"></span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="cancel-btn" id="cancelPayBtn">Cancel</button>
+                </div>
+
+                <!-- AI Protection Info -->
+                <div class="ai-protection-info">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>AI will scan for fraud before completing</span>
+                </div>
+            </section>
+
+            <!-- VIEW 3: Fraud Check / Confirmation -->
+            <section class="view" id="confirmationView">
+                <div class="confirmation-header">
+                    <h2>Security Check</h2>
+                    <p>Analyzing transaction safety...</p>
+                </div>
+
+                <!-- Progress Indicator -->
+                <div class="security-progress" id="securityProgress">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-icon"><i class="fas fa-list-check"></i></div>
+                        <span>Blacklist</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-icon"><i class="fas fa-brain"></i></div>
+                        <span>AI Check</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-icon"><i class="fas fa-user-shield"></i></div>
+                        <span>Profile</span>
+                    </div>
+                    <div class="progress-step" data-step="4" id="pinStep" style="display: none;">
+                        <div class="step-icon"><i class="fas fa-lock"></i></div>
+                        <span>PIN</span>
+                    </div>
+                    <div class="progress-step" data-step="5" id="otpStep" style="display: none;">
+                        <div class="step-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <span>OTP</span>
+                    </div>
+                </div>
+
+                <!-- Analysis Results -->
+                <div class="analysis-results" id="analysisResults">
+                    <!-- Populated by JS based on fraud check -->
+                </div>
+
+                <!-- Transaction Summary -->
+                <div class="transaction-summary" id="transactionSummary">
+                    <div class="summary-row">
+                        <span>To</span>
+                        <strong id="summaryReceiver">-</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>Amount</span>
+                        <strong id="summaryAmount">-</strong>
+                    </div>
+                    <div class="summary-row">
+                        <span>From</span>
+                        <strong>user@payguard</strong>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="confirmation-actions" id="confirmationActions">
+                    <!-- Populated by JS based on decision -->
+                </div>
+            </section>
+
+            <!-- VIEW 4: Transaction History -->
+            <section class="view" id="historyView">
+                <div class="history-header">
+                    <h2>Transaction History</h2>
+                    <div class="history-filters">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="sent">Sent</button>
+                        <button class="filter-btn" data-filter="received">Received</button>
+                    </div>
+                </div>
+
+                <div class="history-stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total Sent</span>
+                        <span class="stat-value" id="totalSent">$0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Received</span>
+                        <span class="stat-value" id="totalReceived">$0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Fraud Alerts</span>
+                        <span class="stat-value danger" id="fraudAlerts">0</span>
+                    </div>
+                </div>
+
+                <div class="full-history-list" id="fullHistoryList">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- VIEW 5: Success/Failure Screen -->
+            <section class="view" id="resultView">
+                <div class="result-container">
+                    <div class="result-icon" id="resultIcon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2 class="result-title" id="resultTitle">Payment Successful!</h2>
+                    <p class="result-message" id="resultMessage">Your transaction has been completed securely.</p>
+                    
+                    <div class="result-details" id="resultDetails">
+                        <!-- Transaction details -->
+                    </div>
+
+                    <!-- Feedback Section -->
+                    <div class="feedback-section-result" id="feedbackSection" style="display: none;">
+                        <p>How was this transaction?</p>
+                        <div class="feedback-buttons-large">
+                            <button class="feedback-btn safe" id="markSafeBtn">
+                                <i class="fas fa-check"></i>
+                                <span>Safe</span>
+                            </button>
+                            <button class="feedback-btn scam" id="markScamBtn">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Scam</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button class="btn-primary" id="doneBtn">Done</button>
+                        <button class="btn-secondary" id="shareBtn">Share Receipt</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIEW 6: Risk Timeline Screen -->
+            <section class="view" id="riskTimelineView">
+                <div class="risk-timeline-header">
+                    <h2>📊 Risk History Timeline</h2>
+                    <p>Your transaction security overview</p>
+                </div>
+
+                <div class="risk-timeline-stats">
+                    <div class="risk-stat safe">
+                        <i class="fas fa-check-circle"></i>
+                        <span class="risk-stat-count" id="safeTxCount">0</span>
+                        <span class="risk-stat-label">Safe</span>
+                    </div>
+                    <div class="risk-stat warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span class="risk-stat-count" id="mediumTxCount">0</span>
+                        <span class="risk-stat-label">Medium Risk</span>
+                    </div>
+                    <div class="risk-stat danger">
+                        <i class="fas fa-ban"></i>
+                        <span class="risk-stat-count" id="blockedTxCount">0</span>
+                        <span class="risk-stat-label">Blocked</span>
+                    </div>
+                </div>
+
+                <div class="risk-timeline-container" id="riskTimelineContainer">
+                    <!-- Timeline populated by JS -->
+                </div>
+            </section>
+
+            <!-- VIEW 7: Profile Screen -->
+            <section class="view" id="profileView">
+                <div class="profile-header">
+                    <h2>My Profile</h2>
+                </div>
+                
+                <div class="profile-container">
+                    <div class="profile-avatar-large" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); margin: 0 auto 20px; width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 36px; font-weight: 700;">
+                        <span id="profileAvatar">U</span>
+                    </div>
+                    
+                    <!-- Digital Identity Score -->
+                    <div class="trust-score-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 16px; padding: 20px; margin-bottom: 16px; color: white; text-align: center;">
+                        <div class="trust-score-header">
+                            <i class="fas fa-shield-alt" style="font-size: 24px; margin-bottom: 8px;"></i>
+                            <h3 style="font-size: 14px; opacity: 0.9; margin-bottom: 4px;">Digital Identity Score</h3>
+                        </div>
+                        <div class="trust-score-display" style="margin: 12px 0;">
+                            <span id="trustScoreValue" style="font-size: 48px; font-weight: 700;">--</span>
+                            <span style="font-size: 20px; opacity: 0.8;">/100</span>
+                        </div>
+                        <div class="trust-score-bar" style="background: rgba(255,255,255,0.3); border-radius: 10px; height: 8px; overflow: hidden; margin-bottom: 8px;">
+                            <div id="trustScoreBar" style="background: white; height: 100%; width: 0%; border-radius: 10px; transition: width 0.5s ease;"></div>
+                        </div>
+                        <p id="trustScoreLabel" style="font-size: 13px; opacity: 0.9;">Calculating...</p>
+                    </div>
+
+                    <div class="profile-info-card" style="background: white; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.08);">
+                        <div class="profile-info-item" style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border);">
+                            <span style="color: var(--text-muted);">Name</span>
+                            <strong id="profileName">User</strong>
+                        </div>
+                        <div class="profile-info-item" style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border);">
+                            <span style="color: var(--text-muted);">Email</span>
+                            <strong id="profileEmail">user@email.com</strong>
+                        </div>
+                        <div class="profile-info-item" style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border);">
+                            <span style="color: var(--text-muted);">UPI ID</span>
+                            <strong id="profileUpi">user@upi</strong>
+                        </div>
+                        <div class="profile-info-item" style="display: flex; justify-content: space-between; padding: 12px 0;">
+                            <span style="color: var(--text-muted);">Trusted Contacts</span>
+                            <strong id="trustedContactsCount">0</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions" style="display: flex; flex-direction: column; gap: 12px;">
+                        <button class="btn-primary" onclick="showEditProfileModal()" style="width: 100%;">
+                            <i class="fas fa-user-edit"></i> Edit Profile
+                        </button>
+                        <button class="btn-secondary" onclick="handleLogout()" style="width: 100%; color: var(--danger); border-color: var(--danger);">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="nav-item active" data-view="homeView">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-view="paymentView">
+                <i class="fas fa-paper-plane"></i>
+                <span>Pay</span>
+            </button>
+            <button class="nav-item" data-view="historyView">
+                <i class="fas fa-receipt"></i>
+                <span>History</span>
+            </button>
+            <button class="nav-item" data-view="profileView">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </nav>
+
+        <!-- Fraud Warning Modal -->
+        <div class="modal-overlay" id="fraudModal" style="display: none;">
+            <div class="modal-content warning-modal">
+                <div class="modal-header">
+                    <div class="warning-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <h2 id="warningTitle">⚠️ Fraud Risk Detected</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="risk-score-display">
+                        <div class="risk-ring" id="riskRing">
+                            <span class="risk-percent" id="riskPercent">85%</span>
+                        </div>
+                        <p class="risk-label-modal" id="riskLabelModal">High Risk</p>
+                    </div>
+                    <div class="warning-reasons" id="warningReasons">
+                        <!-- Reasons populated by JS -->
+                    </div>
+                    <div class="receiver-profile" id="receiverProfileModal">
+                        <!-- Receiver profile info -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" id="modalCancelBtn">Cancel Payment</button>
+                    <button class="btn-proceed" id="modalProceedBtn">Proceed with OTP</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delay Payment Modal -->
+        <div class="modal-overlay" id="delayModal" style="display: none;">
+            <div class="modal-content delay-modal">
+                <div class="modal-header">
+                    <div class="delay-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <h2>⏳ Safety Pause</h2>
+                </div>
+                <div class="modal-body">
+                    <p class="delay-message">⚠️ This transaction may be risky. Take a moment before proceeding.</p>
+                    <div class="delay-timer-container">
+                        <div class="delay-timer-ring">
+                            <span class="delay-countdown" id="delayCountdown">10</span>
+                        </div>
+                        <p class="delay-label">seconds remaining</p>
+                    </div>
+                    <div class="delay-reasons" id="delayReasons">
+                        <!-- Risk reasons -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" id="delayCancelBtn">Cancel Payment</button>
+                    <button class="btn-proceed" id="delayProceedBtn" disabled>
+                        Confirm Payment <span id="delayBtnTimer">(10s)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen Sharing Warning Modal -->
+        <div class="modal-overlay" id="screenShareModal" style="display: none;">
+            <div class="modal-content screen-share-modal">
+                <div class="modal-header">
+                    <div class="warning-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h2>⚠️ Screen Sharing Detected</h2>
+                </div>
+                <div class="modal-body">
+                    <p class="screen-share-message"><strong>Do not share your screen while making payments!</strong></p>
+                    <p>Fraudsters may be watching your screen. We detected:</p>
+                    <ul id="screenShareIndicators">
+                        <!-- Indicators populated by JS -->
+                    </ul>
+                    <div class="security-tips">
+                        <h4>🛡️ Security Tips:</h4>
+                        <ul>
+                            <li>Never share OTPs or PINs over call</li>
+                            <li>Banks never ask for screen sharing</li>
+                            <li>Hang up if someone asks you to share screen</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" id="screenShareCancelBtn">Cancel Transaction</button>
+                    <button class="btn-proceed" id="screenShareProceedBtn">I understand, continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Cancel Modal -->
+        <div class="modal-overlay" id="emergencyCancelModal" style="display: none;">
+            <div class="modal-content emergency-modal">
+                <div class="modal-header">
+                    <div class="success-icon">
+                        <i class="fas fa-paper-plane"></i>
+                    </div>
+                    <h2>Payment Sent!</h2>
+                </div>
+                <div class="modal-body">
+                    <p class="emergency-message" id="emergencyStatusText">Payment processing... Cancel within</p>
+                    <div class="emergency-processing" id="emergencyProcessingSpinner" style="text-align: center; margin-bottom: 16px;">
+                        <i class="fas fa-circle-notch fa-spin" style="font-size: 24px; color: #f59e0b;"></i>
+                    </div>
+                    <div class="emergency-timer">
+                        <div class="emergency-progress-bar">
+                            <div class="emergency-progress" id="emergencyProgress"></div>
+                        </div>
+                        <span class="emergency-countdown" id="emergencyCountdown">10 seconds</span>
+                    </div>
+                    <div class="emergency-transaction-details" id="emergencyTransactionDetails">
+                        <!-- Transaction details -->
+                    </div>
+                </div>
+                <div class="modal-footer emergency-footer">
+                    <button class="btn-cancel emergency-btn" id="emergencyCancelPaymentBtn">
+                        <i class="fas fa-undo"></i> Cancel Payment
+                    </button>
+                    <button class="btn-primary" id="emergencyConfirmBtn" style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">
+                        <i class="fas fa-check"></i> Confirm Payment
+                    </button>
+                    <button class="btn-primary" id="emergencyDoneBtn" style="display: none;">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blacklist Block Modal -->
+        <div class="modal-overlay" id="blockModal" style="display: none;">
+            <div class="modal-content block-modal">
+                <div class="modal-header">
+                    <div class="block-icon">
+                        <i class="fas fa-ban"></i>
+                    </div>
+                    <h2>🚫 Transaction Blocked</h2>
+                </div>
+                <div class="modal-body">
+                    <p class="block-message">This account has been identified as a <strong>known scammer</strong> and is blacklisted.</p>
+                    <div class="block-reasons" id="blockReasons">
+                        <!-- Reasons -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-primary" id="blockModalClose">Understood</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIN Setup Modal (First Time) -->
+        <div class="modal-overlay" id="pinSetupModal" style="display: none;">
+            <div class="modal-content pin-modal">
+                <div class="modal-header">
+                    <div class="pin-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h2>Set Up Security PIN</h2>
+                </div>
+                <div class="modal-body">
+                    <p>Create a 4-digit PIN for secure payments. You'll need this for high-value transactions.</p>
+                    <div class="pin-display" id="pinSetupDisplay">
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                    </div>
+                    <div class="pin-keypad" id="pinSetupKeypad">
+                        <button class="pin-key" data-key="1">1</button>
+                        <button class="pin-key" data-key="2">2</button>
+                        <button class="pin-key" data-key="3">3</button>
+                        <button class="pin-key" data-key="4">4</button>
+                        <button class="pin-key" data-key="5">5</button>
+                        <button class="pin-key" data-key="6">6</button>
+                        <button class="pin-key" data-key="7">7</button>
+                        <button class="pin-key" data-key="8">8</button>
+                        <button class="pin-key" data-key="9">9</button>
+                        <button class="pin-key pin-action" data-action="clear"><i class="fas fa-times"></i></button>
+                        <button class="pin-key" data-key="0">0</button>
+                        <button class="pin-key pin-action" data-action="backspace"><i class="fas fa-backspace"></i></button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <p style="font-size: 13px; color: var(--text-muted); text-align: center;">This PIN is required for all payments</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIN Verification Modal -->
+        <div class="modal-overlay" id="pinVerifyModal" style="display: none;">
+            <div class="modal-content pin-modal">
+                <div class="modal-header">
+                    <div class="pin-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h2>Enter Security PIN</h2>
+                </div>
+                <div class="modal-body">
+                    <p id="pinVerifyMessage">This is a high-risk transaction. Please enter your PIN to continue.</p>
+                    <div class="pin-display" id="pinVerifyDisplay">
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                        <span class="pin-dot"></span>
+                    </div>
+                    <p class="pin-error" id="pinError" style="display: none; color: var(--danger); font-size: 14px;">Incorrect PIN. Please try again.</p>
+                    <div class="pin-keypad" id="pinVerifyKeypad">
+                        <button class="pin-key" data-key="1">1</button>
+                        <button class="pin-key" data-key="2">2</button>
+                        <button class="pin-key" data-key="3">3</button>
+                        <button class="pin-key" data-key="4">4</button>
+                        <button class="pin-key" data-key="5">5</button>
+                        <button class="pin-key" data-key="6">6</button>
+                        <button class="pin-key" data-key="7">7</button>
+                        <button class="pin-key" data-key="8">8</button>
+                        <button class="pin-key" data-key="9">9</button>
+                        <button class="pin-key pin-action" data-action="clear"><i class="fas fa-times"></i></button>
+                        <button class="pin-key" data-key="0">0</button>
+                        <button class="pin-key pin-action" data-action="backspace"><i class="fas fa-backspace"></i></button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" id="pinVerifyCancelBtn">Cancel Payment</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- OTP Modal -->
+        <div class="modal-overlay" id="otpModal" style="display: none;">
+            <div class="modal-content otp-modal">
+                <div class="modal-header">
+                    <div class="otp-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h2>Enter OTP</h2>
+                </div>
+                <div class="modal-body">
+                    <p>We've sent a 6-digit verification code to your registered mobile number ending in <strong>****7890</strong>.</p>
+                    <div class="otp-inputs">
+                        <input type="text" class="otp-digit" maxlength="1" data-index="0">
+                        <input type="text" class="otp-digit" maxlength="1" data-index="1">
+                        <input type="text" class="otp-digit" maxlength="1" data-index="2">
+                        <input type="text" class="otp-digit" maxlength="1" data-index="3">
+                        <input type="text" class="otp-digit" maxlength="1" data-index="4">
+                        <input type="text" class="otp-digit" maxlength="1" data-index="5">
+                    </div>
+                    <p class="otp-resend">Didn't receive? <button id="resendOtp">Resend OTP</button></p>
+                    <p class="otp-timer" id="otpTimer">Resend available in 30s</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-cancel" id="otpCancelBtn">Cancel</button>
+                    <button class="btn-primary" id="otpVerifyBtn">Verify & Pay</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-content">
+                <div class="spinner"></div>
+                <p id="loadingText">Securing transaction...</p>
+                <div class="loading-steps" id="loadingSteps">
+                    <span class="step active">Checking blacklist</span>
+                    <span class="step">Analyzing with AI</span>
+                    <span class="step">Verifying receiver</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Container -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

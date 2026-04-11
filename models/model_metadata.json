@@ -1,0 +1,16 @@
+{
+  "model_name": "Random Forest",
+  "metrics": {
+    "Accuracy": 1.0,
+    "Precision": 1.0,
+    "Recall": 1.0,
+    "F1-Score": 1.0,
+    "ROC-AUC": 1.0
+  },
+  "feature_count": 51,
+  "training_samples": 1016686,
+  "test_samples": 127253,
+  "timestamp": "2026-04-10T01:26:56.231907",
+  "fraud_ratio": 0.001307637419805049,
+  "random_state": 42
+}

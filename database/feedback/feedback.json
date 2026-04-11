@@ -1,0 +1,245 @@
+[
+  {
+    "feedback_id": "8a99aa122b13cd0df579b1788bcdff2a",
+    "transaction_id": "TXN_1775852865106",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T01:57:54.817641"
+  },
+  {
+    "feedback_id": "7a1cb6e392e98108b26e99822e770150",
+    "transaction_id": "TXN_1775852896447",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T01:58:24.850872"
+  },
+  {
+    "feedback_id": "a6ac1451ffc03567f6caf2a44a3af116",
+    "transaction_id": "TXN_1775852919564",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T01:58:42.035283"
+  },
+  {
+    "feedback_id": "e2b624a4205fc422bb92537319ae09fd",
+    "transaction_id": "TXN_1775852940398",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T01:59:02.266711"
+  },
+  {
+    "feedback_id": "f31cee62e5426a97937333ee5c37065a",
+    "transaction_id": "TXN_1775852963613",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T01:59:25.460582"
+  },
+  {
+    "feedback_id": "70d37a5c96a6e218bb559b9efffe15f7",
+    "transaction_id": "TXN_1775852985517",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T01:59:48.450395"
+  },
+  {
+    "feedback_id": "8e881acd4e29d6907c48d7c285350f5e",
+    "transaction_id": "TXN_1775853242981",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "safe",
+    "user_id": "shreya@axis",
+    "notes": "User reported transaction as safe",
+    "timestamp": "2026-04-11T02:04:16.735389"
+  },
+  {
+    "feedback_id": "ada39ef72dd7b34caacf7cf39c83bd7c",
+    "transaction_id": "TXN_1775853793028",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:13:28.723987"
+  },
+  {
+    "feedback_id": "6ae643ee23ed26101a95a55eac338504",
+    "transaction_id": "TXN_1775853902199",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:15:33.862711"
+  },
+  {
+    "feedback_id": "00b63d46b9999c78e2ca17a562adc950",
+    "transaction_id": "TXN_1775853946749",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:15:48.558219"
+  },
+  {
+    "feedback_id": "5a64f3e610970f6f10fe31bbf8b2075d",
+    "transaction_id": "TXN_1775853962080",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:16:03.917733"
+  },
+  {
+    "feedback_id": "80cc81d4c53e6c6d3ce6bc2af3b3d568",
+    "transaction_id": "TXN_1775853977508",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:16:19.140150"
+  },
+  {
+    "feedback_id": "8c964a8f016004b8ecf12942c00127a3",
+    "transaction_id": "TXN_1775853994851",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:16:36.629077"
+  },
+  {
+    "feedback_id": "df45a2840bc763d7f4cc064e0da83b14",
+    "transaction_id": "TXN_1775854021668",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:17:03.485687"
+  },
+  {
+    "feedback_id": "998c216a06ba23e822d99ab07cfedac6",
+    "transaction_id": "TXN_1775854192613",
+    "receiver_id": "shreya2@axis",
+    "feedback_type": "safe",
+    "user_id": "naitik@axis",
+    "notes": "User reported transaction as safe",
+    "timestamp": "2026-04-11T02:20:07.937002"
+  },
+  {
+    "feedback_id": "73656c3376fb7af85b0a5c2fd4b45f9f",
+    "transaction_id": "TXN_1775854745376",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:29:10.077238"
+  },
+  {
+    "feedback_id": "6856e6710dd16832eb36798d8fe108e9",
+    "transaction_id": "TXN_1775854761210",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:29:23.139496"
+  },
+  {
+    "feedback_id": "7c5e599d7ce030e52e9b503e8dc6d7b0",
+    "transaction_id": "TXN_1775854772518",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:29:34.305948"
+  },
+  {
+    "feedback_id": "50d715d47f5c30d3b3541fc02c1b149b",
+    "transaction_id": "TXN_1775854782601",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:29:45.355835"
+  },
+  {
+    "feedback_id": "f266107f45057714bbd94f7b2a5796e0",
+    "transaction_id": "TXN_1775854798885",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:30:07.422139"
+  },
+  {
+    "feedback_id": "9fa44a0d3b9d3ecd8710ece4d9732e77",
+    "transaction_id": "TXN_1775854821112",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:30:23.007069"
+  },
+  {
+    "feedback_id": "675ad8d627a85c2aff210a3d770733c1",
+    "transaction_id": "TXN_1775854835767",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:30:37.495940"
+  },
+  {
+    "feedback_id": "4b17c8f9e08cc1af55a5bebf2b6ab463",
+    "transaction_id": "TXN_1775854849989",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:30:59.970917"
+  },
+  {
+    "feedback_id": "912a063b32d68869bf63ba747de92bbf",
+    "transaction_id": "TXN_1775855070272",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "scam",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T02:34:58.459033"
+  },
+  {
+    "feedback_id": "2eb7eb9b75e616aaf7ce987f964d6fce",
+    "transaction_id": "TXN_1775855513591",
+    "receiver_id": "naitik@axis",
+    "feedback_type": "safe",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as safe",
+    "timestamp": "2026-04-11T02:42:28.945435"
+  },
+  {
+    "feedback_id": "f319888658743e2d78098ac0bbfd2360",
+    "transaction_id": "TXN_1775873040081",
+    "receiver_id": "shreya2@axis",
+    "feedback_type": "scam",
+    "user_id": "naitik2@axis",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-11T07:34:05.438041"
+  },
+  {
+    "feedback_id": "27e75672aaba05438ba3e145315c42bc",
+    "transaction_id": "TXN_1775873596018",
+    "receiver_id": "naitik2@axis",
+    "feedback_type": "safe",
+    "user_id": "shreya2@axis",
+    "notes": "User reported transaction as safe",
+    "timestamp": "2026-04-11T07:43:49.379242"
+  }
+]

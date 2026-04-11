@@ -1,0 +1,89 @@
+{
+  "testmerchant@upi": {
+    "total_transactions": 2,
+    "unique_senders": [
+      "user@payguard"
+    ],
+    "avg_amount": 50000.0,
+    "total_amount": 100000,
+    "fraud_reports": 0,
+    "first_seen": "2026-04-10T02:05:14.985090",
+    "last_transaction": "2026-04-10T02:06:14.943205",
+    "risk_score": 0.5
+  },
+  "naitik@axis": {
+    "total_transactions": 0,
+    "unique_senders": [],
+    "avg_amount": 0,
+    "total_amount": 0,
+    "fraud_reports": 22,
+    "feedback_score": -20,
+    "first_seen": "2026-04-11T01:57:54.820759",
+    "last_transaction": null,
+    "risk_score": 0.7583333333333333
+  },
+  "shreya2@axis": {
+    "total_transactions": 11,
+    "unique_senders": [
+      "naitik@axis",
+      "naitik2@axis",
+      "naitik3@axis"
+    ],
+    "avg_amount": 5236.363636363636,
+    "total_amount": 57600,
+    "fraud_reports": 1,
+    "feedback_score": 0,
+    "first_seen": "2026-04-11T02:20:07.937852",
+    "last_transaction": "2026-04-11T08:05:33.851893",
+    "risk_score": 0.6
+  },
+  "naitik2@axis": {
+    "total_transactions": 6,
+    "unique_senders": [
+      "shreya2@axis"
+    ],
+    "avg_amount": 15083.316666666666,
+    "total_amount": 90499.9,
+    "fraud_reports": 0,
+    "first_seen": "2026-04-11T07:42:56.878795",
+    "last_transaction": "2026-04-11T07:49:27.951371",
+    "risk_score": 0.3,
+    "feedback_score": 1
+  },
+  "shreya@axis": {
+    "total_transactions": 2,
+    "unique_senders": [
+      "naitik3@axis"
+    ],
+    "avg_amount": 48534.0,
+    "total_amount": 97068,
+    "fraud_reports": 0,
+    "first_seen": "2026-04-11T08:06:45.617436",
+    "last_transaction": "2026-04-11T08:06:59.783881",
+    "risk_score": 0.5
+  },
+  "naitik3@axis": {
+    "total_transactions": 2,
+    "unique_senders": [
+      "shreya4@axis"
+    ],
+    "avg_amount": 30000.0,
+    "total_amount": 60000,
+    "fraud_reports": 0,
+    "first_seen": "2026-04-11T08:08:46.715477",
+    "last_transaction": "2026-04-11T08:15:49.603027",
+    "risk_score": 0.5
+  },
+  "shreya4@axis": {
+    "total_transactions": 11,
+    "unique_senders": [
+      "naitik4@axis"
+    ],
+    "avg_amount": 12282.081818181818,
+    "total_amount": 135102.9,
+    "fraud_reports": 0,
+    "first_seen": "2026-04-11T08:17:44.536427",
+    "last_transaction": "2026-04-11T11:22:55.294647",
+    "risk_score": 0.3
+  }
+}

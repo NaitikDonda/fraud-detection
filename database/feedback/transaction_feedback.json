@@ -1,0 +1,37 @@
+[
+  {
+    "transaction_id": "TXN_HIGH_001",
+    "user_feedback": "fraud",
+    "user_id": "web_user",
+    "notes": "User marked prediction as incorrect",
+    "timestamp": "2026-04-10T01:45:06.773813"
+  },
+  {
+    "transaction_id": "TXN_1775769718266",
+    "user_feedback": "scam",
+    "user_id": "anonymous",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-10T02:52:11.124771"
+  },
+  {
+    "transaction_id": "TXN_1775769803543",
+    "user_feedback": "safe",
+    "user_id": "anonymous",
+    "notes": "User reported transaction as safe",
+    "timestamp": "2026-04-10T02:53:40.523128"
+  },
+  {
+    "transaction_id": "TXN_1775769923718",
+    "user_feedback": "scam",
+    "user_id": "anonymous",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-10T02:56:00.288115"
+  },
+  {
+    "transaction_id": "TXN_1775800044202",
+    "user_feedback": "scam",
+    "user_id": "anonymous",
+    "notes": "User reported transaction as scam",
+    "timestamp": "2026-04-10T11:17:41.589422"
+  }
+]
